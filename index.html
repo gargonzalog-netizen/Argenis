@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARGENIS TELECOMUNICACIONES SL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --dark:#1f1f1f;
+  --blue:#2F5D8C;
+  --light:#f4f6f8;
+}
+
+body{
+  margin:0;
+  font-family:'Montserrat', sans-serif;
+  background:var(--light);
+  scroll-behavior:smooth;
+}
+
+header{
+  background:linear-gradient(135deg,#1f1f1f,#2F5D8C);
+  color:white;
+  text-align:center;
+  padding:60px 20px;
+}
+
+header img{
+  max-width:160px;
+  margin-bottom:15px;
+}
+
+nav{
+  position:sticky;
+  top:0;
+  background:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  padding:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+  z-index:100;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:600;
+  transition:all 0.3s ease;
+}
+
+.primary{
+  background:var(--blue);
+  color:white;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+section{
+  padding:60px 20px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  margin-bottom:30px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.05);
+  animation:fadeIn 0.8s ease;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.gallery{
+  display:none;
+  margin-top:20px;
+}
+
+.gallery.active{
+  display:grid;
+  animation:fadeIn 0.5s ease;
+}
+
+.gallery img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:12px;
+  transition:0.4s;
+}
+
+.gallery img:hover{
+  transform:scale(1.08);
+}
+
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:white;
+  padding:16px;
+  border-radius:50%;
+  text-decoration:none;
+  font-size:22px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);} 
+  to{opacity:1; transform:translateY(0);} 
+}
+</style>
+</head>
+
+<body>
+
+<header id="inicio">
+  <img src="logo.png">
+  <h1>ARGENIS TELECOMUNICACIONES SL</h1>
+  <p>Transformamos espacios. Energizamos tu futuro.</p>
+</header>
+
+<nav>
+  <button class="primary" onclick="go('inicio')">Inicio</button>
+  <button class="primary" onclick="go('reformas')">Reformas</button>
+  <button class="primary" onclick="go('solar')">Energía Solar</button>
+  <button onclick="go('contacto')">Contacto</button>
+</nav>
+
+<section>
+<div class="card" style="text-align:center;">
+  <img src="logo.png" style="max-width:250px; margin-bottom:20px;" />
+  <h2>Sobre Nosotros</h2>
+  <p>Empresa especializada en reformas integrales y energía solar, ofreciendo innovación, calidad y compromiso.</p>
+
+  <h3>Misión</h3>
+  <p>Ofrecer soluciones integrales en reformas y energía solar, garantizando calidad, eficiencia y satisfacción del cliente.</p>
+
+  <h3>Visión</h3>
+  <p>Ser una empresa referente en el sector de la construcción y energía sostenible en España.</p>
+
+  <h3>Valores</h3>
+  <ul style="list-style:none; padding:0;">
+    <li>✔ Calidad</li>
+    <li>✔ Innovación</li>
+    <li>✔ Responsabilidad</li>
+    <li>✔ Compromiso</li>
+    <li>✔ Transparencia</li>
+  </ul>
+</div>
+</section>
+
+<section id="reformas">
+<div class="card">
+<h2>Reformas</h2>
+<button class="primary" onclick="openGallery('g1')">Entrar</button>
+<button onclick="closeGallery('g1')">Salir</button>
+<div id="g1" class="gallery grid">
+<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
+<img src="https://images.unsplash.com/photo-1599423300746-b62533397364">
+<img src="https://images.unsplash.com/photo-1600573472592-401b489a3cdc">
+<img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde">
+<img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d">
+<img src="https://images.unsplash.com/photo-1600585152915-d208bec867a1">
+</div>
+</div>
+</section>
+
+<section id="solar">
+<div class="card">
+<h2>Energía Solar</h2>
+<button class="primary" onclick="openGallery('g2')">Entrar</button>
+<button onclick="closeGallery('g2')">Salir</button>
+<div id="g2" class="gallery grid">
+<img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231">
+<img src="https://images.unsplash.com/photo-1584277261846-c6a1672ed979">
+<img src="https://images.unsplash.com/photo-1581090700227-4c4b1b9d9b2b">
+<img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d">
+<img src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6d">
+<img src="https://images.unsplash.com/photo-1581091215367-59ab6b0c6c8c">
+<img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232">
+<img src="https://images.unsplash.com/photo-1592838064575-70ed626d3a0e">
+<img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231">
+<img src="https://images.unsplash.com/photo-1584277261846-c6a1672ed979">
+</div>
+</div>
+</section>
+
+<section id="contacto">
+<div class="card">
+<h2>Contacto</h2>
+<p>📧 Argenistelecomunicaciones@gmail.com</p>
+<p>📞 +34 614 743 066</p>
+<h3>Direcciones</h3>
+<p>📍 Calle Doctor Fleming 6, 28701 San Sebastián de los Reyes, Madrid</p>
+<p>📍 Calle Progreso 2, 28906 Getafe, Madrid</p>
+
+<h3 style="margin-top:25px;">Solicita información</h3>
+<form onsubmit="event.preventDefault(); alert('Mensaje enviado correctamente');">
+  <input type="text" placeholder="Nombre" required style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;">
+  <input type="tel" placeholder="Teléfono" required style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;">
+  <input type="email" placeholder="Correo electrónico" required style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;">
+  <textarea placeholder="Escribe tu mensaje" required style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;height:120px;"></textarea>
+  <button class="primary" style="width:100%;margin-top:10px;">Enviar mensaje</button>
+</form>
+
+</div>
+</section>
+
+<a href="https://wa.me/34614743066" class="whatsapp">💬</a>
+
+<footer>
+Construimos tu presente. Energizamos tu futuro.
+</footer>
+
+<script>
+function go(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+function openGallery(id){ document.getElementById(id).classList.add('active'); }
+function closeGallery(id){ document.getElementById(id).classList.remove('active'); go('inicio'); }
+</script>
+
+</body>
+</html>
